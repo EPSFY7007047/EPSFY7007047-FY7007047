@@ -127,6 +127,7 @@
     </figure>
 
     <h4> Positive feedback and the stimulation of star formation </h4>
+    
     <p>
       Although SMBHs are frequently associated with suppressing star formation, they can also facilitate it through positive feedback. When relativistic jets interact with surrounding gas clouds, the resulting pressure can compress the gas. This can cause an increase in density and potentially initiate gravitational collapse. Research conducted on IC 5063, a galaxy situated approximately 156 million light-years from Earth (Rushton, 2022), demonstrated that jets can alter both the internal and external pressure of gas clouds. Depending on the pressure variations, star formation may be encouraged or inhibited within the same galaxy. Professor Kalliopi Dasyra stated that SMBHs "could affect star formation in a Galaxy-wide manner"(Dasyra, cited in Rushton, 2022). Further evidence was presented by Bonnell and Rice (2008), who investigated how stars orbited Sagittarius A*. Their simulations demonstrated that gravitational interactions between gas clouds and SMBHs could produce eccentric gas discs, which can fragment to form massive stars. Consequently, the influence of SMBHs on stellar formation is not exclusively destructive but depends on local environmental conditions. 
     </p>
@@ -160,7 +161,7 @@
     <h3 id = "References"> References </h3>
 
     <p>
-      Bonnell, I.A. and Rice, W.K.M. (2008) 'Star formation around supermassive black holes', Science 321(5892), pp. 1060-1062. Available at: 
+      Bonnell I.A. and Rice W.K.M. (2008) 'Star formation around supermassive black holes', Science 321(5892), pp. 1060-1062. Available at: 
       <a href = "https://pubmed.ncbi.nlm.nih.gov/18719276/" 
         target = "_blank">
         Star formation around supermassive black holes - PubMed
@@ -187,11 +188,100 @@
     </p>
 
     <p>
-      Raouf, M., Silk, J., Shabala, S.S., Mamon, G.A., Croton, D.J., . Available at: 
-      <a href = "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/massive-black-holes-and-the-evolution-of-galaxies/" 
+      Raouf M., Silk J., Shabala S.S., Mamon G.A., Croton D.J., Khosroshahi H.g. and Beckmann R.S. (2019) 'Feedback by supermassive black holes in galaxy evolution: impacts of accretion and outflows on the star formation rate', arXiv, 1903.11151. Available at: 
+      <a href = "https://arxiv.org/html/1903.11151" 
         target = "_blank">
-        Massive black holes and the evolution of galaxies - NASA science
+        Feedback by supermassive black holes in galaxy evolution: impact of accretion and outflows on the star formation rate - arXiv
       </a>
+      
+    </p>
+
+    <p>
+      Rushton K. (2022) 'How does a supermassive black hole influence star formation?', Innovation News Network. Available at: 
+      <a href = "https://www.innovationnewsnetwork.com/supermassive-black-hole-influence-star-formation/23525/" 
+        target = "_blank">
+        How does supermassive black hole influence star formation? - Innovation News Network
+      </a>
+      
+    </p>
+
+    <p>
+      Satheesh P. (2024) 'There are many ways galaxies and supermassive black holes dance', Astrobites. Available at: 
+      <a href = "https://astrobites.org/2024/12/12/bh-galaxy-dance/" 
+        target = "_blank">
+        There are many ways galaxies and supermassive black holes dance - Astrobites
+      </a>
+      
+    </p>
+
+    <p>
+      Zhang S., Liu B., Bromm V., Jeon J., Boylan-Klochin M. and Kuhnel F. (2025) 'There are many ways galaxies and supermassive black holes dance', Astrobites. Available at: 
+      <a href = "https://arxiv.org/html/2503.17585v2" 
+        target = "_blank">
+        How do massive primordial black holes impact the formation of the first stars and galaxies? - arXiv
+      </a>
+      
+    </p>
+    
+    <hr>
+
+    <div id = "last-updated">
+      loading last update time...
+    </div>
+
+    <button id = "verifyBtn" style = "display: block; margin:10px auto; padding: 8px 16px;">
+      Verify Last Modified Time 
+    </button>
+
+    <hr> 
+    <p id = "totalWordCount"> Total word cont: 0</p>
+
+    <script>
+      
+      function getLastUpdatedTime(){
+        const lastModified = new Date(document.lastModified); 
+        document.getElementById("last-updated").innerText = 
+          "Last Modified Time:" + 
+          lastModified.toLocaleString("en-GB", {
+            day: "2-digit", 
+            month: "2-digit", 
+            year: "numeric", 
+            hour: "2-digit", 
+            minute: "2-digit", 
+            second: "2-digit",
+            hour12: false
+          });
+      }
+
+      function verifyLastUpdatedTime(){
+        getLastUpdatedTime(); 
+        alert( "Last modified time verified successfully." );
+      }
+
+      document.getElementById("verifyBtn").addEventListener("click", verifyLastUpdatedTime); 
+
+      function displayTotalWordCount(){
+        const clonedBody = document.body.cloneNode(true);
+        const excludeIds = ["last-updated", "totalWordCount", "verifyBtn"];
+        excludeIds.forEach(id => {
+          const el = clonedBody.querySelector('#${id}');
+          if (el) el.remove();
+        }); 
+
+        const text = clonedBody.innerText.replace(/\s+/g,"").trim();
+        const totalWordCount = text.split("").length; 
+        document.getElementByID("totalWordCount").innerText = 'Total word count: ${totalWordCount}';
+      }
+
+      window.addEventListener("load", ()=>{
+        getLastUpdatedTime();
+        displayTotalWordCount(); 
+      });
+
+      setInterval(displayTotalWordCount, 5000); 
+      
+    </script>
     
   </body>
+  
 </html>
