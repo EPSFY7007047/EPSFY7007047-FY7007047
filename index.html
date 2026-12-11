@@ -265,13 +265,12 @@
         const excludeIds = ["last-updated", "totalWordCount", "verifyBtn"];
         excludeIds.forEach(id => {
           const el = clonedBody.querySelector(`#${id}`);
-          if (el) el.remove();
+          if (el) {el.remove();}
         }); 
 
-        //const text = clonedBody.innerText.replace(/\s+/g,"").trim();
-        'Total word count: ${totalWordCount}'
-        const totalWordCount = text.split("").length; 
-        document.getElementById("totalWordCount").innerText = 'Total word count: ${totalWordCount}';
+        const text = clonedBody.textContent.trim();
+        const totalWordCount = text.split(/\s+/).filter(word => word.length > 0).length; 
+        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
       }
 
       window.addEventListener("load", ()=>{
