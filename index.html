@@ -234,7 +234,7 @@
     </button>
 
     <hr> 
-    <p id = "totalWordCount"> Total word cont: </p>
+    <p id = "totalWordCount"> Total word count: </p>
 
     <script>
       
@@ -264,13 +264,14 @@
         const clonedBody = document.body.cloneNode(true);
         const excludeIds = ["last-updated", "totalWordCount", "verifyBtn"];
         excludeIds.forEach(id => {
-          const el = clonedBody.querySelector('#${id}');
+          const el = clonedBody.querySelector(`#${id}`);
           if (el) el.remove();
         }); 
 
-        const text = clonedBody.innerText.replace(/\s+/g,"").trim();
+        //const text = clonedBody.innerText.replace(/\s+/g,"").trim();
+        'Total word count: ${totalWordCount}'
         const totalWordCount = text.split("").length; 
-        document.getElementByID("totalWordCount").innerText = 'Total word count: ${totalWordCount}';
+        document.getElementById("totalWordCount").innerText = 'Total word count: ${totalWordCount}';
       }
 
       window.addEventListener("load", ()=>{
